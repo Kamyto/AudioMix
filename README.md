@@ -1,4 +1,8 @@
-# AudioMix
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="AudioMix icon">
+</p>
+
+<h1 align="center">AudioMix</h1>
 
 A small volume mixer for the Windows 11 taskbar. It sits next to the clock and gives every app its own volume slider.
 
@@ -12,6 +16,15 @@ AudioMix grew out of [EarTrumpet](https://github.com/File-New-Project/EarTrumpet
 - A second panel with the other devices, shown or hidden with the arrow button
 - An optional keyboard shortcut that opens the mixer from any app
 - Colors, text size and animations that follow the Windows settings, including contrast themes
+
+## Tray icons
+
+| State | Dark taskbar | Light taskbar |
+|---|---|---|
+| Loud sound | <img src="docs/tray-high-dark.png" width="48" height="48" alt="Two waves, dark taskbar"> | <img src="docs/tray-high-light.png" width="48" height="48" alt="Two waves, light taskbar"> |
+| Quiet sound | <img src="docs/tray-low-dark.png" width="48" height="48" alt="One wave, dark taskbar"> | <img src="docs/tray-low-light.png" width="48" height="48" alt="One wave, light taskbar"> |
+| No sound playing | <img src="docs/tray-silent-dark.png" width="48" height="48" alt="No waves, dark taskbar"> | <img src="docs/tray-silent-light.png" width="48" height="48" alt="No waves, light taskbar"> |
+| Muted, or no playback device | <img src="docs/tray-muted-dark.png" width="48" height="48" alt="Cross, dark taskbar"> | <img src="docs/tray-muted-light.png" width="48" height="48" alt="Cross, light taskbar"> |
 
 ## Requirements
 
