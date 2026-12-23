@@ -1,0 +1,30 @@
+AUDIOMIX 3.0.0 - SORGENTI
+
+Riscrittura completa della versione 2.3.0: stesso aspetto e stesso funzionamento.
+Solo Windows 11, solo in inglese.
+
+COMPILARE
+- Windows: installare .NET SDK 8 o successivo, poi doppio clic su compila.cmd
+- Linux:   dotnet build AudioMix/AudioMix.csproj -c Release
+           (l'exe esce in AudioMix/bin/Release)
+La prima volta serve internet: scarica da nuget.org le librerie di riferimento di .NET Framework.
+
+CARTELLE (dentro AudioMix)
+- App.cs       avvio: crea le parti e le collega
+- Strings.cs   tutti i testi
+- Settings.cs  impostazioni, nel registro: HKEY_CURRENT_USER\Software\AudioMix
+- Audio        dispositivi, app che suonano, volumi, livelli
+- Shell        Windows: icona nella tray, menu, scorciatoia, barra delle applicazioni, icone delle app
+- UI           finestre, colori (Theme.cs), dimensioni (TextScale.cs), stili (Styles.xaml), animazioni
+- Assets       icona del programma e dei suoni di sistema
+
+DIFFERENZE DALLA 2.3.0
+- Memoria: le righe delle app chiuse vengono liberate; prima restavano in memoria fino all'uscita.
+- I livelli si leggono solo per i dispositivi visibili; prima per tutti.
+- Se Esplora file si riavvia, l'icona nella tray torna subito; prima dopo 5 secondi.
+- Con tante app aperte il popup si apre dall'alto, sul volume principale; prima dal fondo.
+- Un'app a cui Windows assegna un dispositivo scollegato resta visibile su quello che usa davvero.
+- Non importa piu' le impostazioni di EarTrumpet.
+Le impostazioni della 2.3.0 restano valide.
+
+LICENSE e' la licenza di EarTrumpet (MIT), da cui AudioMix e' nato: va tenuta.

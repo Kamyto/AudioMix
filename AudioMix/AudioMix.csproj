@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net462</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>AudioMix</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\Icon.ico</ApplicationIcon>
+    <ApplicationManifest>App.manifest</ApplicationManifest>
+    <Version>3.0.0</Version>
+    <Product>AudioMix</Product>
+    <AssemblyTitle>AudioMix</AssemblyTitle>
+    <NeutralLanguage>en</NeutralLanguage>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Resource Include="Assets\SystemSounds.png" />
+  </ItemGroup>
+
+  <!-- The SDK adds the ribbon to every WPF project; loading it would only cost memory. -->
+  <Target Name="DropRibbon" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="System.Windows.Controls.Ribbon" />
+    </ItemGroup>
+  </Target>
+
+</Project>

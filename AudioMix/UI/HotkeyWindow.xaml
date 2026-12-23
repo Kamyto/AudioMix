@@ -1,0 +1,72 @@
+<Window x:Class="AudioMix.UI.HotkeyWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:AudioMix"
+        AllowsTransparency="True"
+        SizeToContent="Height"
+        Style="{StaticResource FlyoutWindow}"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+    <Grid Background="{DynamicResource PanelBrush}">
+        <StackPanel Margin="12">
+            <Border Padding="16" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,36,0"
+                               FontWeight="SemiBold"
+                               Style="{StaticResource Title}"
+                               Text="{x:Static app:Strings.HotkeyTitle}" />
+                    <Grid MinHeight="40" Margin="0,4,0,0">
+                        <TextBlock x:Name="Prompt"
+                                   VerticalAlignment="Top"
+                                   Foreground="{DynamicResource HintBrush}"
+                                   Text="{x:Static app:Strings.HotkeyPrompt}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock x:Name="Problem"
+                                   VerticalAlignment="Top"
+                                   Foreground="{DynamicResource ErrorBrush}"
+                                   TextWrapping="Wrap"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                    <ItemsControl x:Name="Keys" Margin="0,12,0,0" HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinWidth="36"
+                                        Height="36"
+                                        Margin="3"
+                                        Padding="12,0"
+                                        Background="{DynamicResource AccentBrush}"
+                                        CornerRadius="4">
+                                    <TextBlock HorizontalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource OnAccentBrush}"
+                                               Text="{Binding}" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <UniformGrid Margin="-4,8,-4,0" Columns="2" Rows="1">
+                <Button x:Name="SaveButton" Content="{x:Static app:Strings.HotkeySave}" Style="{StaticResource AccentButton}" />
+                <Button x:Name="TurnOffButton" Content="{x:Static app:Strings.HotkeyTurnOff}" Style="{StaticResource DialogButton}" />
+            </UniformGrid>
+        </StackPanel>
+        <Button x:Name="CloseButton"
+                Width="32"
+                Height="32"
+                Margin="0,16,16,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Focusable="False"
+                Style="{StaticResource GlyphButton}">
+            <TextBlock FontSize="{DynamicResource GlyphSize}" Style="{StaticResource Glyph}" Text="&#xE711;" />
+        </Button>
+    </Grid>
+</Window>
