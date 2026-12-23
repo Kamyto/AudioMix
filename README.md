@@ -68,6 +68,10 @@ Everything is inside the `AudioMix` folder.
 | `UI/` | Windows, colors, sizes, styles and animations |
 | `Assets/` | The program icon and the system sounds icon |
 
+## Author
+
+Created and maintained by [Kamyto](https://github.com/Kamyto).
+
 ## License
 
 AudioMix is distributed under the license of EarTrumpet. See [LICENSE](LICENSE), which must stay with the code.
