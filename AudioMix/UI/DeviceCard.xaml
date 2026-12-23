@@ -1,0 +1,140 @@
+<UserControl x:Class="AudioMix.UI.DeviceCard"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:AudioMix"
+             xmlns:ui="clr-namespace:AudioMix.UI"
+             IsTabStop="False">
+    <StackPanel>
+        <Border Style="{StaticResource Card}">
+            <!-- A list item, so that the arrow keys go from here to the rows of the apps. -->
+            <ListViewItem x:Name="Row" AutomationProperties.Name="{Binding SpokenName, Mode=OneWay}">
+                <Grid Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" MinHeight="{DynamicResource LineHeight}" />
+                        <RowDefinition Height="Auto" MinHeight="{DynamicResource LineHeight}" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{DynamicResource IconColumn}" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="{DynamicResource NumberColumn}" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.RowSpan="2" Style="{StaticResource IconButton}" ToolTip="{x:Static app:Strings.ToggleMute}">
+                        <Grid>
+                            <Grid.Resources>
+                                <Style TargetType="Path">
+                                    <Setter Property="Width" Value="26" />
+                                    <Setter Property="Height" Value="26" />
+                                    <Setter Property="HorizontalAlignment" Value="Center" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="LayoutTransform" Value="{DynamicResource IconScale}" />
+                                    <Setter Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    <Setter Property="Data" Value="{StaticResource SpeakersIcon}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Kind}" Value="Headphones">
+                                            <Setter Property="Data" Value="{StaticResource HeadphonesIcon}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="Monitor">
+                                            <Setter Property="Data" Value="{StaticResource MonitorIcon}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Resources>
+                            <Path ui:Fade.When="{Binding IsMuted}" />
+                            <Grid ui:Fade.From="0" ui:Fade.To="1" ui:Fade.When="{Binding IsMuted}">
+                                <Path Clip="{StaticResource AroundMuteBar}" Opacity="0.4" />
+                                <Path Data="{StaticResource MuteBar}"
+                                      Fill="{x:Null}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeEndLineCap="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeThickness="1.5" />
+                            </Grid>
+                        </Grid>
+                    </Button>
+
+                    <DockPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="{DynamicResource TitleMargin}">
+                        <Button Width="{DynamicResource StarWidth}"
+                                Height="{DynamicResource LineHeight}"
+                                Margin="{DynamicResource StarMargin}"
+                                AutomationProperties.Name="{x:Static app:Strings.SetDefaultDevice}"
+                                Command="{Binding MakeDefault}"
+                                ToolTip="{x:Static app:Strings.SetDefaultDevice}">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource BareButton}" TargetType="Button">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsDefault}" Value="True">
+                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <Grid>
+                                <TextBlock ui:Fade.From="0.4"
+                                           ui:Fade.To="1"
+                                           ui:Fade.When="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}"
+                                           FontSize="{DynamicResource BodySize}"
+                                           Text="&#xE735;">
+                                    <TextBlock.Style>
+                                        <Style BasedOn="{StaticResource Glyph}" TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDefault}" Value="True">
+                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock FontSize="{DynamicResource BodySize}" Text="&#xE735;">
+                                    <TextBlock.Style>
+                                        <Style BasedOn="{StaticResource Glyph}" TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                            <Setter Property="Visibility" Value="Hidden" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDefault}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Button>
+                        <TextBlock Style="{StaticResource Title}" Text="{Binding ShortName}" />
+                    </DockPanel>
+
+                    <ui:VolumeSlider Grid.Row="1"
+                                     Grid.Column="1"
+                                     ui:Fade.To="0.4"
+                                     ui:Fade.When="{Binding IsMuted}"
+                                     PeakLeft="{Binding PeakLeft, Mode=OneWay}"
+                                     PeakRight="{Binding PeakRight, Mode=OneWay}"
+                                     PreviewMouseUp="OnSliderMouseUp"
+                                     PreviewTouchUp="OnSliderTouchUp"
+                                     Value="{Binding Volume, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="2"
+                               ui:Fade.To="0.4"
+                               ui:Fade.When="{Binding IsMuted}"
+                               Style="{StaticResource VolumeNumber}"
+                               Text="{Binding Volume, Mode=OneWay}" />
+                </Grid>
+            </ListViewItem>
+        </Border>
+
+        <!-- The padding lines the rows up with the content of the card. -->
+        <Border Margin="0,12,0,0" Padding="1,0,17,0">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Apps.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <ListView AutomationProperties.Name="{x:Static app:Strings.Apps}" ItemsSource="{Binding Apps}" />
+        </Border>
+    </StackPanel>
+</UserControl>
